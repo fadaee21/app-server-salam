@@ -1,17 +1,12 @@
 #!/bin/sh
+set -e
 
-echo "Waiting for database..."
+export PRISMA_QUERY_ENGINE_LIBRARY=/app/prisma-engines/libquery_engine.so.node
+export PRISMA_SCHEMA_ENGINE_BINARY=/app/prisma-engines/schema-engine
+export PRISMA_QUERY_ENGINE_BINARY=/app/prisma-engines/libquery_engine.so.node
 
-# Wait using timeout + MySQL ping (no extra packages needed)
-until timeout 1s bash -c "cat < /dev/null > /dev/tcp/db/3306" 2>/dev/null; do
-  echo "Waiting for database to be ready..."
-  sleep 2
-done
-
-echo "Database is ready!"
-
+echo "Running migrations..."
 npx prisma migrate deploy
-npx prisma generate
 
 echo "Starting application..."
 exec node index.js

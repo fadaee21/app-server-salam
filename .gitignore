@@ -13,3 +13,10 @@ docker-compose.override.yml
 
 # OS
 .DS_Store
+# Build artifacts
+build.log
+*.tar.gz
+
+# Prisma engine binaries (manually downloaded due to network restrictions)
+backend/libquery_engine.so.node
+backend/schema-engine

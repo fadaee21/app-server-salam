@@ -2,7 +2,7 @@
 FROM node:20-alpine as builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm config set registry https://npm.iranserver.com/repository/npm/ && npm install
 
 # Accept the variable from docker-compose build args
 ARG VITE_API_URL
